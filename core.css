@@ -1,0 +1,316 @@
+/* 头部，使用grid布局 */
+div#container-wrap {
+    background-image: none;
+}
+
+#header {
+    position: sticky;
+    top: 0px;
+    background-color: #fff;
+    width: 100%;
+    max-width: 100%;
+    display: grid;
+    height: 60px;
+    padding: 0 0%;
+    background-image: none;
+    grid-template-areas: "menu h1 topbar search user";
+    grid-template-rows: 60px;
+    grid-template-columns: 60px auto 1fr 60px 60px;
+}
+
+#header h1 {
+    width: fit-content;
+    position: relative;
+    display: contents;
+}
+
+#header h1 a {
+    width: fit-content;
+    position: relative;
+    display: contents;
+}
+
+#header h1 a span {
+    font-size: 0;
+    height: 60px;
+    grid-area: h1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+#header h1 a span::before {
+    padding: 0 10px;
+    font-size: 30px;
+    font-family: serif;
+    text-shadow: none;
+    color: #000;
+    display: inline-block;
+    position: relative;
+    content: "SCP基金会";
+    word-break: keep-all;
+}
+
+#header h2 {
+    display: none;
+    grid-area: none;
+}
+
+div#header-extra-div-1 {
+    grid-area: menu;
+}
+
+div#header-extra-div-3, #header-extra-div-2 {
+    display: none;
+}
+
+#search-top-box {
+    position: relative;
+    top: 0;
+    left: 0;
+    grid-area: search;
+}
+
+#login-status {
+    grid-area: user;
+}
+
+/* 登录状态（不包括未登录用户） */
+
+#login-status {
+    font-size: 0;
+    position: relative;
+    display: flex;
+    height: 60px;
+    width: 60px;
+    left: 0;   
+    top: 0;
+    align-items: center;
+    justify-content: center;
+    grid-area: user;
+}
+
+#login-status a#my-accopunt {
+    display: none;
+}
+
+#account-topbutton {
+    display: none;
+}
+
+#login-status .printuser img.small {
+    margin: 0;
+    position: relative;
+    height: 30px;
+    width: 30px;
+    vertical-align: 0em;
+    padding: 0;
+    background-image: none !important;
+}
+
+#login-status .printuser a {
+    margin-right: 0px;
+}
+
+div#account-options {
+    position: absolute;
+    background-color: #3d3d3d;
+    top: 60px;
+    display: block !important; /* 不设置important会在更新后显示为none无法触发hover事件 */
+    width: fit-content;
+    visibility: hidden;
+    opacity: 0;
+    direction: ltr;
+    z-index: 200;
+}
+
+div#account-options li a {
+    line-height: 50px;
+    text-align: center;
+    position: relative;
+    padding: 0;
+    height: 100%;
+    display: block;
+    font-size: 15px;
+    z-index: 0;
+    color: #fff;
+}
+
+div#account-options ul {
+    margin: -60px 0 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    height: 150px;
+    width: 300px;
+}
+
+div#account-options::before {
+    top: -60px;
+    right: -240px;
+    position: relative;
+    visibility: visible;
+    content: " ";
+    display: block;
+    width: 60px;
+    height: 60px;
+    pointer-events: visibleFill;
+    z-index: 300;
+}
+
+div#login-status:hover div#account-options {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* 搜索框 */
+div#search-top-box {
+    width: 60px;
+    height: 60px;
+}
+
+form#search-top-box-form {
+    width: 60px;
+    height: 60px;
+}
+
+#search-top-box input#search-top-box-input {
+    display: none;
+}
+
+#search-top-box input.button.btn {
+    background-color: #fff;
+    background-image: url("http://jellybox.wikidot.com/local--files/smms/searchstyle01.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20px 20px;
+    display: block;
+    color: #000;
+    position: relative;
+    height: 60px;
+    width: 60px;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 0;
+}
+
+/* topbar */
+
+#top-bar {
+    position: relative;
+    display: contents;
+}
+
+.top-bar {
+    display: grid;
+    position: relative;
+    justify-content: start;
+    left: 0;
+    grid-area: topbar;
+}
+
+.mobile-top-bar {
+    display: none;
+}
+
+#top-bar li {
+    list-style: none;
+    float: left;
+    height: 60px;
+    line-height: 60px;
+}
+
+#top-bar li a {
+    display: block;
+    padding: 0px 10px;
+    word-break: keep-all;
+    margin: 0;
+    width: max-content;
+    color: #000;
+}
+
+#top-bar ul li a {
+    height: 60px;
+    border-left: solid 1px rgba(64, 64, 64, .1);
+    border-right: solid 1px rgba(64, 64, 64, .1);
+    text-decoration: none;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 60px;
+    max-height: 60px;
+    overflow: visible;
+}
+
+#top-bar ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 60px;
+    justify-content: space-evenly;
+    flex-wrap: nowrap;
+    align-items: center;
+    align-content: center;
+    flex-direction: row;
+}
+
+#top-bar li ul {
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    position: absolute;
+    top: 60px;
+}
+
+
+@media (max-width: 767px) {
+    #header {
+        top: -120px;
+        position: sticky;
+        display: grid;
+        height: 180px;
+        grid-template-areas: 'menu h1 h1 search'
+        'menu h1 h1 user'
+        'menu topbar topbar topbar';        
+        grid-template-columns: 60px 0fr 1fr;
+        grid-template-rows: auto auto 60px;
+        align-items: center;
+        align-content: center;
+        justify-content: start;
+    }
+
+    #top-bar {
+        position: relative;
+        left: 60px;
+    }
+
+    .top-bar {
+        display: none;
+    }
+
+    .mobile-top-bar {
+
+        position: relative;
+        display: flex;
+        grid-area: topbar;
+    }
+
+    #header h1 a span {
+        font-size: 0;
+        height: 60px;
+        grid-area: h1;
+        grid-row: span 2;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+    }
+}
